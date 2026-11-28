@@ -2,7 +2,7 @@
 import { T, Img, Bg, Btn, useSite, phoneDigits } from "../lib/site";
 export default function HeroSection() {
   const { c } = useSite();
-  const phone = phoneDigits(c.contact.whatsappPhone);
+  const phone = phoneDigits(c.hero.contactPhone);
   return (
     <Bg
       as="section"
@@ -54,7 +54,7 @@ export default function HeroSection() {
               <p className="text-gray-800 text-sm font-semibold max-w-[320px]">
                 <T p="hero.contactText" />{" "}
                 <a href={`tel:${phone}`} className="text-[#25a3b7] font-extrabold">
-                  <T p="contact.whatsappPhone" />
+                  <T p="hero.contactPhone" />
                 </a>
               </p>
               <Btn
