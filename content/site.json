@@ -1,7 +1,4 @@
 {
-  "contact": {
-    "whatsappPhone": "+420 604 420 280"
-  },
   "navbar": {
     "announcement": "PŘIHLAS SVÉ DĚTI NA KROUŽKY JEŠTĚ DNES, KAPACITA JE OMEZENÁ!",
     "logo": "/images/logo.png",
@@ -61,6 +58,7 @@
       "Pro holky i kluky, bez ohledu na sportovní úroveň"
     ],
     "contactText": "V případě zájmu nám pište nebo volejte na",
+    "contactPhone": "+420 604 420 280",
     "whatsappButton": "WhatsApp",
     "whatsappButtonHref": "https://wa.me/420702026586",
     "whatsappButtonColor": "#25D366",
@@ -70,12 +68,6 @@
     "price2": "2 500 Kč",
     "price2Suffix": "za rok (30 lekcí). Kapacita prvního pololetí je naplněná, přijímáme až od druhého pololetí.",
     "photo": "/images/hero-photo.jpg"
-  },
-  "whatsappContact": {
-    "text": "Nebo nám pište a volejte na",
-    "button": "WhatsApp",
-    "buttonHref": "https://wa.me/420604420280",
-    "buttonColor": "#25D366"
   },
   "clubs": {
     "headingPrefix": "CO",
@@ -128,6 +120,13 @@
       "photo": "/images/trener-sebo.jpg",
       "label": "Hlavní trenér",
       "name": "Bc. Jan Šebo"
+    },
+    "contact": {
+      "text": "Nebo nám pište a volejte na",
+      "phone": "+420 604 420 280",
+      "button": "WhatsApp",
+      "buttonHref": "https://wa.me/420604420280",
+      "buttonColor": "#25D366"
     }
   },
   "camps": {
@@ -142,7 +141,14 @@
     ],
     "signupButton": "Přihlásit se na aktuální kemp",
     "signupButtonHref": "https://wa.me/420604420280",
-    "signupButtonColor": "#F07228"
+    "signupButtonColor": "#F07228",
+    "contact": {
+      "text": "Nebo nám pište a volejte na",
+      "phone": "+420 604 420 280",
+      "button": "WhatsApp",
+      "buttonHref": "https://wa.me/420604420280",
+      "buttonColor": "#25D366"
+    }
   },
   "advantages": {
     "eyebrow": "VÝHODY MOTUS PLZEŇ",

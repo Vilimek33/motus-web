@@ -38,7 +38,7 @@ export default function CampsSection() {
             className="inline-block text-white font-bold px-8 py-4 rounded-full text-xs tracking-widest shadow-md uppercase"
           />
 
-          <WhatsAppContact className="mt-6" />
+          <WhatsAppContact p="camps.contact" className="mt-6" />
         </div>
       </div>
     </Bg>

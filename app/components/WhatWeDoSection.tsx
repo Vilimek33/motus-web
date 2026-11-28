@@ -84,7 +84,7 @@ export default function WhatWeDoSection() {
               />
             </div>
 
-            <WhatsAppContact className="mt-6" />
+            <WhatsAppContact p="clubs.contact" className="mt-6" />
           </div>
         </div>
       </Bg>
