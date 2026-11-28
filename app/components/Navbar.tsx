@@ -1,4 +1,5 @@
 "use client";
+
 import { useState } from "react";
 import { T, Img, useSite } from "../lib/site";
 
@@ -9,86 +10,103 @@ export default function Navbar() {
   const { c } = useSite();
 
   return (
-    <>
-      {/* Announcement bar */}
-      <div className="bg-[#2CB5CA] text-white text-xs text-center py-2 px-4 flex items-center justify-center gap-2 font-medium tracking-wider">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-        </svg>
-        <T p="navbar.announcement" />
+    <header className="relative z-50">
+      {/* Jemný informační proužek – zachovává důležité oznámení, ale nepřebíjí navigaci. */}
+      <div className="bg-[#14232b] text-white/85 text-[10px] sm:text-[11px] text-center py-2 px-4 font-semibold tracking-[0.12em] uppercase">
+        <span className="inline-flex items-center justify-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#F07228] shadow-[0_0_0_3px_rgba(240,114,40,.16)]" />
+          <T p="navbar.announcement" />
+        </span>
       </div>
 
-      {/* Navbar */}
-      <nav className="bg-white sticky top-0 z-50 border-b border-gray-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <nav
+        aria-label="Hlavní navigace"
+        className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl"
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-3.5 sm:px-6 lg:px-8">
           {/* Logo */}
-          <a href="#">
-            <Img p="navbar.logo" alt="Motus Plzeň" className="h-10 w-auto" />
+          <a
+            href="/"
+            aria-label="Motus Plzeň – úvodní stránka"
+            className="shrink-0 rounded-lg outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2CB5CA]"
+          >
+            <Img p="navbar.logo" alt="Motus Plzeň" className="h-10 w-auto sm:h-11" />
           </a>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-8">
+          {/* Desktop navigace */}
+          <div className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-slate-50/80 p-1 md:flex">
             {c.navbar.links.map((_, i) => (
               <a
                 key={i}
                 href={navHrefs[i] ?? "#"}
-                className="text-gray-700 hover:text-gray-900 text-sm font-medium tracking-wider transition-colors"
+                className="rounded-full px-3.5 py-2 text-[11px] font-bold tracking-[0.09em] text-slate-600 transition-all duration-200 hover:bg-white hover:text-[#14232b] hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2CB5CA] lg:px-4"
               >
                 <T p={`navbar.links.${i}.label`} />
               </a>
             ))}
           </div>
 
-          {/* Social icons + mobile toggle */}
-          <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center gap-4">
-              <a href="https://www.instagram.com/motus_plzen?igsh=MXBsMHNjb203NGxkdQ==" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-gray-900 transition-colors">
-                <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" strokeLinecap="round"/>
-                </svg>
-              </a>
-              <a href="https://www.facebook.com/people/Motus-Plze%C5%88/61588373848839/" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-gray-900 transition-colors">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
-                </svg>
-              </a>
-            </div>
+          {/* CTA a mobilní menu */}
+          <div className="flex shrink-0 items-center gap-3">
+            <a
+              href="#registrace"
+              className="hidden items-center gap-2 rounded-full bg-[#14232b] px-5 py-3 text-[11px] font-extrabold tracking-[0.08em] text-white shadow-[0_5px_16px_rgba(20,35,43,.13)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#243b46] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2CB5CA] sm:inline-flex"
+            >
+              PŘIHLÁSIT DÍTĚ
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
 
             <button
-              className="md:hidden text-gray-900 p-1"
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2CB5CA] md:hidden"
               onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Otevřít menu"
+              aria-label={menuOpen ? "Zavřít menu" : "Otevřít menu"}
+              aria-expanded={menuOpen}
+              aria-controls="motus-mobile-menu"
             >
               {menuOpen ? (
-                <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                <svg width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
                 </svg>
               ) : (
-                <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                <svg width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />
                 </svg>
               )}
             </button>
           </div>
         </div>
 
+        {/* Mobilní navigace */}
         {menuOpen && (
-          <div className="md:hidden border-t border-gray-100 bg-white px-6 py-4 flex flex-col gap-4">
-            {c.navbar.links.map((_, i) => (
+          <div id="motus-mobile-menu" className="border-t border-slate-100 bg-white px-5 pb-5 pt-3 shadow-xl md:hidden">
+            <div className="mx-auto flex max-w-7xl flex-col gap-1">
+              {c.navbar.links.map((_, i) => (
+                <a
+                  key={i}
+                  href={navHrefs[i] ?? "#"}
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-xl px-4 py-3 text-xs font-bold tracking-[0.1em] text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#14232b]"
+                >
+                  <T p={`navbar.links.${i}.label`} />
+                </a>
+              ))}
               <a
-                key={i}
-                href={navHrefs[i] ?? "#"}
+                href="#registrace"
                 onClick={() => setMenuOpen(false)}
-                className="text-gray-700 hover:text-gray-900 text-sm font-medium tracking-wider"
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#14232b] px-5 py-3.5 text-xs font-extrabold tracking-[0.08em] text-white transition-colors hover:bg-[#243b46]"
               >
-                <T p={`navbar.links.${i}.label`} />
+                PŘIHLÁSIT DÍTĚ
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
               </a>
-            ))}
+            </div>
           </div>
         )}
       </nav>
-    </>
+    </header>
   );
 }
