@@ -10,7 +10,7 @@ export default function Navbar() {
   const { c } = useSite();
 
   return (
-    <header className="relative z-50">
+    <header className="sticky top-0 z-50">
       {/* Jemný informační proužek – zachovává důležité oznámení, ale nepřebíjí navigaci. */}
       <div className="bg-[#14232b] text-white/85 text-[10px] sm:text-[11px] text-center py-2 px-4 font-semibold tracking-[0.12em] uppercase">
         <span className="inline-flex items-center justify-center gap-2">
@@ -21,7 +21,7 @@ export default function Navbar() {
 
       <nav
         aria-label="Hlavní navigace"
-        className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl"
+        className="relative border-b border-slate-200/70 bg-white/90 backdrop-blur-xl"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-3.5 sm:px-6 lg:px-8">
           {/* Logo */}
